@@ -2,7 +2,6 @@ const samplesStartDateInput = document.querySelector('.samplesStartDateInput')
 const samplesEndDateInput = document.querySelector('.samplesEndDateInput')
 const sampleTechSelect = document.querySelector('.sampleTechSelect')
 const sampleNetworkSelect = document.querySelector('.sampleNetworkSelect')
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 let sampleGraph
 
     samplesStartDateInput.addEventListener('change', (event) => {
@@ -20,19 +19,6 @@ let sampleGraph
     sampleNetworkSelect.addEventListener('change', (event) => {
         updateSampleGraph()
     });
-
-    function formatDate(dateString) {
-    if (!dateString) return ''; // Handle cleared input
-        const [year, month, day] = dateString.split('-');
-        const monthName = MONTHS[parseInt(month, 10) - 1];
-        
-        return `${monthName} ${parseInt(day, 10)}, ${year}`;
-    }
-
-    function getMonthShortName(monthNumber) {
-        const date = new Date(2000, monthNumber - 1, 1);
-        return date.toLocaleString('en-US', { month: 'short' });
-    }
 
     function updateSampleGraph() {
         const startDate = formatDate(samplesStartDateInput.value);    
@@ -112,21 +98,4 @@ let sampleGraph
                 }
             }
         })
-    }
-
-    function groupByAggregateDateAsArray(items) {
-        const map = new Map();
-
-        for (const item of items) {
-            const key = item.aggregate_date;
-            if (!map.has(key)) {
-                map.set(key, {
-                    aggregate_date: key,
-                    items: []
-                });
-            }
-            map.get(key).items.push(item);
-        }
-
-        return Array.from(map.values());
     }

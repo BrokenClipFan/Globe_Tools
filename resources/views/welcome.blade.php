@@ -67,6 +67,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
     rows = []
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
     function dropAreaInit() {
         const dropArea = document.querySelector(".dropDownArea");
@@ -151,6 +152,37 @@
         result.push(current.trim());
         return result;
     }
+
+    window.formatDate = function(dateString) {
+        if (!dateString) return ''; // Handle cleared input
+        const [year, month, day] = dateString.split('-');
+        const monthName = MONTHS[parseInt(month, 10) - 1];
+        
+        return `${monthName} ${parseInt(day, 10)}, ${year}`;
+    }
+
+    window.getMonthShortName = function(monthNumber) {
+        const date = new Date(2000, monthNumber - 1, 1);
+        return date.toLocaleString('en-US', { month: 'short' });
+    }
+
+    window.groupByAggregateDateAsArray = function(items) {
+        const map = new Map();
+
+        for (const item of items) {
+            const key = item.aggregate_date;
+            if (!map.has(key)) {
+                map.set(key, {
+                    aggregate_date: key,
+                    items: []
+                });
+            }
+            map.get(key).items.push(item);
+        }
+
+        return Array.from(map.values());
+    }
+
 </script>
 @vite(['resources/js/badAndGoodSample.js'])
 @vite(['resources/js/consistency.js'])
