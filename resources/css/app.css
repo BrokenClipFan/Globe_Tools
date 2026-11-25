@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css?family=Lexend%20Deca:700|Lexend%20Deca:400');
+
+:root {
+    --text-50: #f2f2f2;
+    --text-100: #e6e6e6;
+    --text-200: #cccccc;
+    --text-300: #b3b3b3;
+    --text-400: #999999;
+    --text-500: #808080;
+    --text-600: #666666;
+    --text-700: #4d4d4d;
+    --text-800: #333333;
+    --text-900: #1a1a1a;
+    --text-950: #0d0d0d;
+
+    --background-50: #f0f0f5;
+    --background-100: #e0e0eb;
+    --background-200: #c2c2d6;
+    --background-300: #a3a3c2;
+    --background-400: #8585ad;
+    --background-500: #666699;
+    --background-600: #52527a;
+    --background-700: #3d3d5c;
+    --background-800: #29293d;
+    --background-900: #14141f;
+    --background-950: #0a0a0f;
+
+    --primary-50: #eceef8;
+    --primary-100: #daddf1;
+    --primary-200: #b5bae3;
+    --primary-300: #8f98d6;
+    --primary-400: #6a75c8;
+    --primary-500: #4553ba;
+    --primary-600: #374295;
+    --primary-700: #293270;
+    --primary-800: #1c214a;
+    --primary-900: #0e1125;
+    --primary-950: #070813;
+
+    --secondary-50: #eaecfb;
+    --secondary-100: #d4d8f7;
+    --secondary-200: #a9b1ef;
+    --secondary-300: #7e8be7;
+    --secondary-400: #5464de;
+    --secondary-500: #293dd6;
+    --secondary-600: #2131ab;
+    --secondary-700: #182581;
+    --secondary-800: #101856;
+    --secondary-900: #080c2b;
+    --secondary-950: #040615;
+
+    --accent-50: #e7e9fe;
+    --accent-100: #cfd4fc;
+    --accent-200: #9ea9fa;
+    --accent-300: #6e7ef7;
+    --accent-400: #3d53f5;
+    --accent-500: #0d28f2;
+    --accent-600: #0a20c2;
+    --accent-700: #081891;
+    --accent-800: #051061;
+    --accent-900: #030830;
+    --accent-950: #010418;
+
+
+}
+
+* {
+    pad: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+  font-family: 'Lexend Deca';
+  font-weight: 400;
+  color: var(--text-950);
+  height: 100%;
+  width: 100%;
+  background-color: var(--background-50);
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Lexend Deca';
+  font-weight: 700;
+}
+
+html {
+    font-size: 100%;
+    height: 100dvh;
+    width: 100dvw;
+} /* 16px */
+
+h1 {font-size: 4.210rem; /* 67.36px */}
+
+h2 {font-size: 3.158rem; /* 50.56px */}
+
+h3 {font-size: 2.369rem; /* 37.92px */}
+
+h4 {font-size: 1.777rem; /* 28.48px */}
+
+h5 {font-size: 1.333rem; /* 21.28px */}
+
+small {font-size: 0.750rem; /* 12px */}
+
+.dropDownSection {
+    height: 60%;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.dropDownArea {
+    height: 300px;
+    width: 600px;
+    background-color: var(--secondary-200);
+    overflow: hidden;
+    margin-top: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    flex-direction: column;
+    gap: 12px;
+
+    border: dashed 8px var(--accent-800);
+    border-radius: 20px;
+    transition: 200ms;
+}
+
+.dragOver {
+    border: dashed 8px var(--accent-600) !important;
+}
+
+.dropDownImage {
+    height: 30%;
+}
+
+.highlightSpan {
+    color: var(--accent-300);
+}
+
+.graphsSection {
+    height: 100dvh;
+    width: 100dvw;
+    display: grid;
+    place-items: center;
+    grid-template-columns: 1fr 2fr;
+}
+
+.sampleGraphContainer {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.sampleGraph {
+    height: 60%;
+    width: 80%;
+    background-color: var(--accent-200);
+}
+
+.consistencyGraphs {
+    height: 100dvh;
+    width: 100dvw;
+    display: grid;
+    place-items: center;
+    grid-template-columns: 2fr 1fr;
+}
+
+.consistencyGraphContainer {
+    height: 100%;
+    width: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.consistencyGraph {
+    height: 60%;
+    width: 80%;
+    background-color: var(--accent-200);
+}
