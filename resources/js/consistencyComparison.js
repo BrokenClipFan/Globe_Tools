@@ -15,7 +15,8 @@ window.updateConsCompGraph = function() {
   const selectedDate = formatDate(inputDate)
   const lastWeekDate = getLastWeekSameDay(selectedDate)
   const groupedByDate = groupByAggregateDateAsArray(rows);
-  
+
+
   const selectedData = groupedByDate.find((el) => el.aggregate_date == selectedDate)
   const lastWeekData = groupedByDate.find((el) => el.aggregate_date == lastWeekDate)
   
@@ -34,12 +35,12 @@ window.updateConsCompGraph = function() {
 
 function getLastWeekSameDay(yyMmDd) {
   const [yy, mm, dd] = yyMmDd.split("-").map(Number);
-  const year = 2000 + yy;
+  const year = yy;
 
   const date = new Date(year, mm - 1, dd);
   date.setDate(date.getDate() - 7);
 
-  const outYY = String(date.getFullYear() % 100).padStart(2, "0");
+  const outYY = String(date.getFullYear());
   const outMM = String(date.getMonth() + 1).padStart(2, "0");
   const outDD = String(date.getDate()).padStart(2, "0");
 

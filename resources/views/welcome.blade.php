@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     @vite(['resources/css/app.css'])
 </head>
 
@@ -83,6 +84,41 @@
 </body>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+    const graphBtn = document.querySelector('.graphsSection')
+    graphBtn.addEventListener('click', idk)
+
+    const testing = {
+        date: '2026-11-15',
+        items: {
+            provider: 'globe',
+            sample_count: 1000,
+            technology: 'lte',
+            consistency: 29.32,
+            good_sample: 21.234,
+            bad_sample: 12.3242
+        }
+    }
+
+    async function idk() {
+        const response = await fetch('/data/store', {
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+            },
+            body: JSON.stringify({
+                data: testing
+            })
+        })
+
+        const resultTest = await response.json()
+
+        console.log(resultTest)
+    }
+
+
     rows = []
     const MONTH_MAP = {
         jan: 0,
@@ -199,15 +235,6 @@
         return result;
     }
 
-    function toTwoDigitYear(yyOrYyyy) {
-        const num = parseInt(yyOrYyyy, 10);
-        if (Number.isNaN(num)) return null;
-        if (String(yyOrYyyy).length === 4) {
-            return String(num % 100).padStart(2, '0');
-        }
-        return String(num).padStart(2, '0');
-    }
-
     function buildValidDate(year, monthIndex, day) {
         if (monthIndex < 0 || monthIndex > 11 || day < 1 || day > 31) return null;
         const d = new Date(year, monthIndex, day);
@@ -221,7 +248,7 @@
         if (!dateInput && dateInput !== 0) return '';
 
         if (dateInput instanceof Date && !Number.isNaN(dateInput.getTime())) {
-            const yy = String(dateInput.getFullYear() % 100).padStart(2, '0');
+            const yy = String(dateInput.getFullYear());
             const mm = String(dateInput.getMonth() + 1).padStart(2, '0');
             const dd = String(dateInput.getDate()).padStart(2, '0');
             return `${yy}-${mm}-${dd}`;
@@ -237,7 +264,7 @@
             const month = parseInt(match[2], 10);
             const day = parseInt(match[3], 10);
             if (buildValidDate(year, month - 1, day)) {
-                return `${String(year % 100).padStart(2, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                return `${String(year).padStart(2, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             }
         }
 
@@ -249,7 +276,7 @@
             const rawYear = parseInt(match[3], 10);
             const fullYear = match[3].length === 2 ? (rawYear <= 69 ? 2000 + rawYear : 1900 + rawYear) : rawYear;
             if (buildValidDate(fullYear, monthIndex, day)) {
-                return `${toTwoDigitYear(match[3])}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                return `${(match[3])}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             }
         }
 
@@ -261,7 +288,7 @@
             const rawYear = parseInt(match[3], 10);
             const fullYear = match[3].length === 2 ? (rawYear <= 69 ? 2000 + rawYear : 1900 + rawYear) : rawYear;
             if (buildValidDate(fullYear, monthIndex, day)) {
-                return `${toTwoDigitYear(match[3])}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                return `${(match[3])}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             }
         }
 
@@ -276,7 +303,7 @@
             if (match[1].length >= 2 && b >= 1 && b <= 12 && c >= 1 && c <= 31 && a > 31) {
                 const fullYear = match[1].length === 2 ? (a <= 69 ? 2000 + a : 1900 + a) : a;
                 if (buildValidDate(fullYear, b - 1, c)) {
-                    return `${toTwoDigitYear(match[1])}-${String(b).padStart(2, '0')}-${String(c).padStart(2, '0')}`;
+                    return `${(match[1])}-${String(b).padStart(2, '0')}-${String(c).padStart(2, '0')}`;
                 }
             }
 
@@ -290,14 +317,14 @@
             const fullYear = match[3].length === 2 ? (c <= 69 ? 2000 + c : 1900 + c) : c;
 
             if (buildValidDate(fullYear, month - 1, day)) {
-                return `${toTwoDigitYear(match[3])}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                return `${(match[3])}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             }
         }
 
         // 5. Fallback native Date parser
         const fallback = new Date(raw);
         if (!Number.isNaN(fallback.getTime())) {
-            const yy = String(fallback.getFullYear() % 100).padStart(2, '0');
+            const yy = String(fallback.getFullYear());
             const mm = String(fallback.getMonth() + 1).padStart(2, '0');
             const dd = String(fallback.getDate()).padStart(2, '0');
             return `${yy}-${mm}-${dd}`;
