@@ -17,6 +17,8 @@
         "@laravel/multiplex": "^0.4.1"
     },
     "dependencies": {
+        "dexie": "^4.4.7",
+        "flatpickr": "^4.6.13",
         "fontaine": "^1.0.3"
     }
 }
