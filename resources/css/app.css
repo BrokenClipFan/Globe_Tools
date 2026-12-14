@@ -347,7 +347,7 @@ small {font-size: 0.750rem; /* 12px */}
     height: 100%;
     width: 100%;
 
-    background-color: var(--background-200);
+    background-color: var(--background-100);
     border-radius: var(--border-radius);
     padding: 12px;
     gap: 8px;
@@ -490,7 +490,7 @@ small {font-size: 0.750rem; /* 12px */}
     width: min(760px, 100%);
     max-height: 85dvh;
 
-    background-color: var(--background-200);
+    background-color: var(--background-100);
     border-radius: var(--border-radius);
     padding: 16px;
     gap: 12px;
